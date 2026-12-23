@@ -1,0 +1,11 @@
+flowchart TD
+  A["Chủ: nêu việc và kết quả đúng"] -->|agent soạn thẻ| B{"Chủ: duyệt thẻ một lần"}
+  B -->|sửa| A
+  B -->|duyệt, giao cả vòng bằng một câu lệnh| C["builder: làm theo thẻ, tự test,<br/>ghi thay đổi và kết quả test ra file"]
+  C -->|kẹt, thử một lần không được| H{"Chủ: quyết bước tiếp"}
+  C -->|test xanh| D["reviewer: đọc thay đổi, chạy lại test,<br/>so với từng dòng Xong khi"]
+  D -->|chưa đạt, kèm danh sách lỗi,<br/>tối đa 3 lượt| C
+  D -->|hết 3 lượt| H
+  D -->|đạt| E{"Chủ: bấm thử, duyệt?"}
+  E -->|chưa| C
+  E -->|duyệt| F["Chủ: đưa vào dùng, đóng thẻ"]

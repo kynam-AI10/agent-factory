@@ -1,0 +1,6 @@
+flowchart TD
+  Y["Chủ: nêu việc, duyệt thẻ,<br/>bấm thử, đưa vào dùng"] --> B["builder (Claude Code):<br/>dựng và sửa theo thẻ, tự test"]
+  Y --> R["reviewer (Codex):<br/>đọc độc lập, chạy lại test, kết luận"]
+  B -->|xong thì chuyển, kèm file bàn giao| R
+  R -->|chưa đạt thì trả về, kèm danh sách lỗi| B
+  R -->|đạt thì báo| Y
