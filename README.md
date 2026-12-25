@@ -1,14 +1,15 @@
-# Agent factory đầu tiên: dựng công cụ nhỏ bằng hai agent
+# Agent factory của tôi: nói một câu, máy làm tới xong
 
-Tôi làm một mình và giao phần lớn việc dựng sản phẩm cho AI agent. Repo này là factory đầu tiên của tôi. Tôi viết một thẻ việc, gõ một câu lệnh, một agent làm, một agent khác soát, tôi thử kết quả ở cuối.
+Tôi làm một mình và giao phần lớn việc dựng sản phẩm cho AI agent. Factory này nhận một câu nói thường, tự viết thành thẻ việc, làm, soát, rồi ghép vào dự án thật. Nó chạy nền trên máy tôi, làm cả lúc tôi nghỉ và ngủ, và chỉ làm việc tôi giao.
 
 | Phần | Nằm ở đâu |
 |---|---|
 | Việc tôi làm hằng ngày, quy trình đã chọn, bước bị kẹt | File này, mục 1, 2 và 5 |
 | Hình quy trình | [`workflow.png`](workflow.png) |
 | Sơ đồ tổ chức | [`org-chart.png`](org-chart.png) |
-| Brief từng agent | [`agents/builder.md`](agents/builder.md), [`agents/reviewer.md`](agents/reviewer.md) |
+| Mô tả từng agent | [`agents/`](agents/): `dieu-phoi`, `viet-the`, `builder`, `reviewer`, `thu-ky` |
 | Ảnh một lần chạy thật | [`screenshots/`](screenshots/) |
+| Bản đầu, hai agent, ngày 23/12 | [`ban-dau/`](ban-dau/) |
 
 ## 1. Việc tôi đang làm hằng ngày
 
@@ -54,96 +55,76 @@ Agent đọc lại lời tôi gõ trong các phiên làm việc còn hoạt đ�
 - Kiểm thử và báo lỗi đi cùng nhau gần như mỗi ngày có build. Một lỗi thường phải sửa đi sửa lại vài vòng.
 - Chuyển lời giữa các phiên và nhờ viết câu lệnh không tạo ra sản phẩm. Đó là công tôi bỏ ra để các phiên khớp nhau.
 
-## 2. Quy trình tôi chọn: dựng một chức năng hoặc công cụ nhỏ
+## 2. Quy trình tôi chọn: dựng, soát, sửa
 
-Tôi chọn vòng dựng, soát, sửa vì nó là nơi tôi mất sức nhiều nhất, và nó nằm trong mọi việc dựng sản phẩm khác.
-
-Trước khi tự động hoá, ngày 22/12 tôi chạy quy trình này bằng tay một lần: một phiên làm, một bên soát, lời giữa hai bên phải có người đứng giữa chuyển. Tôi nhờ Skydive (trợ lý điều khiển máy của ChatGPT) đóng vai tôi và quay màn hình lại để xem chỗ nào kẹt. Kết quả: một công cụ nhỏ chạy được sau 27 phút và 3 lượt soát. Ba điều rút ra đã ghi thành mục "Bài học" trong brief của hai agent:
-
-- Người làm báo test đạt 15/15, nhưng người soát mở kết quả thật thì thấy một con số sai. Vậy người soát phải tự chạy lại, không tin lời báo.
-- Sửa xong mà bên soát vẫn thấy số cũ, vì server chưa chạy lại. Vậy người làm phải ghi cần làm gì để thấy bản mới.
-- Giữa các lượt vẫn phải có người dán lệnh. Đây là chỗ factory này bỏ đi.
+Tôi chọn vòng này vì nó lấy của tôi nhiều sức nhất, và nằm trong mọi việc dựng sản phẩm khác. Tôi đã chạy nó bằng tay ngày 22/12, rồi bằng [bản đầu hai agent](ban-dau/) ngày 23/12. Bản đầu chạy được nhưng tôi vẫn phải tự viết thẻ đủ mục, tự gõ lệnh cho từng thẻ, và đóng phiên Claude là dừng. Bản này bỏ ba chỗ đó.
 
 ![Quy trình](workflow.png)
 
-| # | Ai | Làm gì | Thẻ ở cột | Chưa đạt thì |
-|---|---|---|---|---|
-| 1 | **Tôi** | Nêu việc và kết quả đúng. Phiên Claude Code đang mở soạn thẻ giúp, **tôi đọc và duyệt một lần** | Todo | Sửa thẻ |
-| 2 | builder | Làm theo thẻ, tự test, ghi phần thay đổi và kết quả test ra file bàn giao | In Progress | Kẹt thì báo tôi ngay |
-| 3 | reviewer | Đọc thay đổi, chạy lại test, so với từng dòng "Xong khi". Kết luận `ĐẠT` hoặc `CHƯA ĐẠT` kèm danh sách lỗi | Chờ soát | Trả builder, tối đa 3 lượt |
-| 4 | **Tôi** | Thử như người dùng, duyệt | Chờ chủ thử | Trả builder |
-| 5 | **Tôi** | Đưa vào dùng, đóng thẻ | Done | |
+| # | Ai | Làm gì | Chưa đạt thì |
+|---|---|---|---|
+| 1 | **Tôi** | Nói một câu: gõ `/nha-may` trong Claude, gõ trên trang điều khiển, hoặc tạo thẻ trên điện thoại | |
+| 2 | `viet-the` | Đọc dự án, viết thẻ có "Xong khi" và lệnh kiểm. Một phiên khác soát thẻ. **Chức năng mới thì chờ tôi duyệt một lần** | Viết lại thẻ |
+| 3 | Chương trình | Xếp hàng. 10 phút xem một lần: tôi có đang dùng máy không, còn hạn mức và bộ nhớ không | Để đó, xem lại sau |
+| 4 | `builder` | Làm trên một bản chép của dự án, tự kiểm | |
+| 5 | Chương trình | Đo file nào đã đổi, chạy lại từng lệnh kiểm | Trả `builder` |
+| 6 | `reviewer` | Tự chạy lại từng dòng "Xong khi", xét riêng điều tên thẻ nói đã thành thật chưa | Trả `builder`, tối đa 3 vòng. Mới xong một phần thì `viet-the` viết thẻ cho phần thiếu |
+| 7 | Chương trình | Cất bản cũ, ghép phần đạt vào dự án thật. `thu-ky` ghi kết quả lên bảng việc | Hoàn lại được bằng một nút |
+| 8 | **Tôi** | Thử, chỉ khi cần mắt hay tai người. Gõ "đạt" là xong | Gõ "không đạt: …", việc quay lại bước 2 kèm đúng lời tôi |
 
-Tôi đứng ở ba chỗ: duyệt thẻ ở đầu, thử ở bước 4, đưa vào dùng ở bước 5. Giữa hai đầu đó hai agent tự chuyển việc cho nhau. Một lượt là một lần reviewer soát. Hết 3 lượt vẫn chưa đạt thì factory dừng và báo tôi kẹt ở dòng nào.
+Việc lớn hoặc dự án mới thì trước bước 1 có thêm một bước: `/brainstorm-viec`. Tôi và `dieu-phoi` mổ xẻ ý tưởng tới khi tôi nói "chốt", tôi duyệt kế hoạch một trang, rồi kế hoạch mới vào hàng. Bước này vừa thêm ngày 25/12, chưa có dự án thật nào đi hết đường đó.
 
-Mỗi việc là một thẻ trên bảng việc (Linear). Thẻ gồm: tiêu đề, người chịu trách nhiệm (luôn là tôi, không gắn cho AI), hạn, ngữ cảnh, phạm vi được sửa, đầu ra, và 5 đến 10 dòng "Xong khi" viết trước khi làm. Cuối cùng ai cũng so với đúng những dòng đó. Thẻ đang ở cột nào là việc đang ở bước đó, nên tôi không phải hỏi tiến độ nữa.
+Bốn thứ luôn chờ tôi, việc nào cũng vậy: tiêu tiền, khóa và thông tin cá nhân, gửi ra ngoài máy, xóa dữ liệu.
 
-## 3. Sơ đồ tổ chức và hai agent
+## 3. Sơ đồ tổ chức
 
 ![Sơ đồ tổ chức](org-chart.png)
 
-| Agent | Vai trò | Chạy bằng | Nhận việc từ | Chuyển cho | Ngày chạy thử đạt |
-|---|---|---|---|---|---|
-| [`builder`](agents/builder.md) | Dựng và sửa theo thẻ, tự test | Claude Code, agent phụ | Tôi, qua thẻ việc | reviewer | 23/12 |
-| [`reviewer`](agents/reviewer.md) | Đọc độc lập, chạy lại test, kết luận | Codex, chế độ chỉ đọc | builder, qua file bàn giao | builder nếu chưa đạt, tôi nếu đạt | 23/12 |
+Tôi chỉ nói chuyện trực tiếp với `dieu-phoi`. Bốn agent còn lại chạy không người trông, mỗi lượt là một phiên mới, và chuyển việc cho nhau bằng file.
 
-Hai agent dùng model của hai hãng khác nhau, để người viết và người chấm không cùng một cách nghĩ.
+| Agent | Vai trò | Model | Không được |
+|---|---|---|---|
+| [`dieu-phoi`](agents/dieu-phoi.md) | Nhận câu của tôi, kể tình hình, mổ xẻ việc lớn | Phiên tôi đang mở | Làm thay, duyệt thay tôi |
+| [`viet-the`](agents/viet-the.md) | Biến một câu thành thẻ làm được | Opus, Sonnet soát lại | Sửa file, chạy lệnh |
+| [`builder`](agents/builder.md) | Làm theo thẻ, tự kiểm | Sonnet, việc rủi ro cao dùng Opus | Tự kết luận đạt, đụng dự án thật |
+| [`reviewer`](agents/reviewer.md) | Tự chạy lại, kết luận | Opus | Sửa file |
+| [`thu-ky`](agents/thu-ky.md) | Ghi lên bảng việc | Haiku | Đọc hay ghi file, đổi thẻ khác |
 
-Phiên Claude Code nơi tôi gõ lệnh không tính là một agent. Nó chỉ chuyển việc theo [`CLAUDE.md`](CLAUDE.md): chép thẻ, gọi builder, gọi reviewer, kéo thẻ qua các cột. Nó không viết code và không tự kết luận đạt.
+Việc nào chương trình thường làm được thì tôi không giao cho agent: xếp hàng, đo file, chạy lệnh kiểm, ghép, hoàn lại. Đẩy code, cài gói và mở file khóa cũng bị chương trình chặn, không chỉ là lời dặn.
 
-Việc agent không được tự làm:
+## 4. Một lần chạy thật, ngày 25/12
 
-| | builder | reviewer |
-|---|---|---|
-| Tự làm | Tạo và sửa file trong thư mục thẻ cho phép, chạy test | Đọc file, chạy lại test |
-| Phải hỏi tôi | Đẩy code, xoá file không do mình tạo, cài gói, dịch vụ tốn tiền, gửi ra ngoài | Mọi việc cần ghi hoặc cần mạng |
-| Cấm | Mở file chứa khoá, ghi ra ngoài thư mục được phép, sửa thẻ khác | Sửa hoặc tạo file, đổi dữ liệu thật, mở file chứa khoá |
-
-Phần chặn được bằng máy nằm ở [`.claude/settings.json`](.claude/settings.json), đã thử ngày 22/12: builder bị chặn đọc file `.env`, chặn ghi ra ngoài repo, chặn sửa brief của chính nó. Reviewer chạy ở chế độ chỉ đọc nên tạo file và sửa file đều bị chặn. Phần chưa chặn được bằng máy được ghi rõ trong brief là "chỉ là lời dặn".
-
-## 4. Lần chạy thật ngày 23/12
-
-Việc giao: thẻ AGE-10, dựng công cụ quét thông tin riêng (khoá, email, đường dẫn máy, tên riêng) trước khi đẩy repo công khai. Tôi dùng chính công cụ này để soát repo bạn đang đọc. Phần tên riêng được kiểm bằng một danh sách chỉ nằm trên máy tôi, nên bạn chạy lại sẽ thấy dòng "bỏ qua kiểm tên riêng".
+Tôi giao một câu cho phần lồng tiếng Việt của Philomath, công cụ học qua video của tôi: làm nốt hai việc còn lại trong file bàn giao.
 
 | Giờ | Việc xảy ra | Ảnh |
 |---|---|---|
-| 10:20 | Lần đầu gõ lệnh: phiên dừng ở bước 1 vì chưa đọc được thẻ trên bảng việc | [01](screenshots/01-lan-dau-ket-chua-noi-bang-viec.png) |
-| 10:23 | Gõ `chạy thẻ AGE-10`. Phiên chính chép thẻ vào `briefs/`, kéo thẻ sang In Progress, giao builder | [02](screenshots/02-giao-viec-cho-builder.png) |
-| 10:28 | builder báo 47/47 ca test xanh. Phiên chính kéo thẻ sang Chờ soát, gọi reviewer | [03](screenshots/03-builder-xong-goi-reviewer.png) |
-| 10:30 | reviewer chạy lại test, chấm đạt 8 trên 9 dòng "Xong khi", dòng 9 là phần tôi thử. Factory dừng, chờ tôi | [04](screenshots/04-reviewer-ket-luan-cho-chu.png) |
-| Sau đó | Thẻ sang cột Chờ chủ thử. Dòng 9 được thử trên chính repo này, rồi tôi đóng thẻ. Kết quả thử ghi ở [`handoff/AGE-10-chu-thu.md`](handoff/AGE-10-chu-thu.md) | [05](screenshots/05-bang-viec-cho-chu-thu.png) |
+| 08:46 | Tôi giao một câu. Đang hết hạn mức nên việc nằm chờ trong hàng | |
+| 10:36 | `viet-the` hiểu câu đó thành hai việc và chia làm ba thẻ: AGE-41, 42, 43 | [01](screenshots/01-giao-mot-cau-thanh-ba-the.png) |
+| 10:39 – 10:58 | AGE-41: `builder` đọc nốt các câu còn thiếu, `reviewer` cho đạt ngay vòng 1 | [02](screenshots/02-nhat-ky-cac-agent-chuyen-viec.png) |
+| 10:58 – 11:21 | AGE-42: `builder` ghép video 3 phút, lệnh kiểm đạt hết. `reviewer` vẫn trả lại: script kiểm hỏi mạng ngầm mỗi lần chạy, trái một dòng "Xong khi" | [03](screenshots/03-nguoi-soat-tra-viec-lai.png) |
+| 11:21 – 11:29 | `builder` sửa, `reviewer` soát vòng 2, đạt, máy ghép vào dự án | [04](screenshots/04-ket-qua-the-42.png) |
+| 11:29 | Dừng, vì đã dùng quá phần hạn mức chừa cho tôi làm việc | [02](screenshots/02-nhat-ky-cac-agent-chuyen-viec.png) |
+| 15:39 – 16:15 | AGE-43: đọc lại hai câu bị sai chữ, đạt vòng 1 | |
 
-Từ lúc gõ lệnh tới lúc factory dừng chờ tôi là 7 phút. Tôi không phải dán lời nào giữa hai agent. Lần làm tay ngày 22/12 mất 27 phút.
+Kết quả: một câu thành ba thẻ, ba thẻ đạt, bốn vòng làm và soát, 85 phút máy làm. Tôi không phải dán lời nào giữa các agent. AGE-42 và AGE-43 còn chờ tôi nghe bằng tai ([05](screenshots/05-cho-toi-thu.png)), nên tôi chưa tính là xong hẳn.
 
-Thứ factory để lại sau lần chạy:
-
-- Bản chép nguyên văn thẻ việc, kèm bình luận trên thẻ: [`briefs/AGE-10.md`](briefs/AGE-10.md)
-- File bàn giao của builder, có 10 điều nó tự quyết: [`handoff/AGE-10-builder.md`](handoff/AGE-10-builder.md)
-- Kết luận của reviewer, viết theo luật cũ nên dòng đầu ghi `CHƯA ĐẠT` (xem mục 5): [`handoff/AGE-10-reviewer-luot-1.md`](handoff/AGE-10-reviewer-luot-1.md)
-- Kết quả thử dòng 9 và quyết định đóng thẻ: [`handoff/AGE-10-chu-thu.md`](handoff/AGE-10-chu-thu.md)
-- Công cụ: [`tools/quet-rieng-tu/`](tools/quet-rieng-tu/)
-
-Trong ảnh, các ô đen là chỗ tôi che đường dẫn máy và thông tin tài khoản.
+Ảnh 01, 04, 05 chụp trên trang điều khiển. Ảnh 02, 03 là nội dung file nhật ký và file lời nhắn giữa hai agent, mở bằng trình duyệt. AGE-40 trong ảnh 02 là một việc khác chạy cùng ca. Các ô đen là chỗ tôi che.
 
 ## 5. Bước bị kẹt và tôi sửa gì
 
 | Kẹt ở đâu | Vì sao | Đã sửa |
 |---|---|---|
-| Bước 1, lần gõ lệnh đầu tiên: phiên không đọc được thẻ | Kết nối tới bảng việc được khai báo theo từng thư mục. Thư mục repo mới chưa có | Khai báo kết nối cho thư mục này, mở phiên mới. Lần hai chạy được |
-| Bước 3: reviewer ghi cả thẻ là `CHƯA ĐẠT` dù 8 dòng đều đạt | Dòng 9 ghi "Chủ kiểm". Brief của reviewer bảo dòng nào không thử được thì tính chưa đạt. builder không sửa được dòng này, nên thẻ sẽ kẹt mãi ở Chờ soát | Sửa brief reviewer: dòng "Chủ kiểm" ghi `chờ chủ`, không tính vào kết luận. Sửa bước 6 trong [`CLAUDE.md`](CLAUDE.md) cho khớp |
-| Bước 3: kết luận của reviewer chứa đường dẫn đầy đủ trên máy tôi | Brief chưa dặn | Chính công cụ vừa dựng bắt được chỗ này. Tôi đổi dòng đó thành đường dẫn tính từ gốc repo, và thêm một dòng vào "Bài học" của reviewer |
+| Bước 5, AGE-42: lệnh kiểm đạt mà việc chưa đúng | Lệnh kiểm tìm chữ `http` trong file, còn thư viện gọi mạng ngầm nên không có chữ đó | `reviewer` bắt được vì tự đọc và chạy lại. Điều này ghi vào "Bài học" của [`reviewer`](agents/reviewer.md) |
+| Bước 6, đêm 24/12: một thẻ tên "cả bộ kiểm đạt" bị đóng khi mới xong nửa | "Xong khi" có dòng "đạt, hoặc nêu lý do", nên dòng nào cũng đạt được | Máy trả lại thẻ có lối thoát như vậy. `reviewer` xét riêng tên thẻ. Thêm kết quả "Được một phần", phần thiếu tự quay lại làm tiếp |
+| Bước 3: hết hạn mức là đứng luôn tới giờ hẹn | Factory hẹn một giờ cố định rồi không xem lại, dù hạn mức có thể mở sớm hơn | Còn việc chờ thì mỗi giờ đo lại một lần. Nhờ vậy việc ở mục 4 chạy từ 10:36, không phải chờ tới nửa đêm như giờ hẹn cũ |
+| Trang điều khiển bày 32 "việc của bạn" mà không việc nào tôi giao cho nó | Factory tự gom câu hỏi từ các phiên chat khác | Tắt hẳn. Giờ nó chỉ nhận, làm và hỏi về việc tôi giao |
 
-Chỗ còn yếu, tôi sẽ sửa ở các lần chạy sau:
+Chỗ còn yếu:
 
-- Thẻ đầu tiên đạt ngay lượt 1, nên ba nhánh chưa được thử thật: reviewer trả lại builder kèm danh sách lỗi, hết 3 lượt, và tôi thử thấy chưa đạt rồi trả thẻ.
-- Dòng "Xong khi" nào do tôi thử thì thẻ phải ghi sẵn cách thử và dữ liệu thử. Thẻ AGE-10 chưa ghi, nên tôi phải tự nghĩ.
-- builder vẫn có thể ghi file ra ngoài thư mục được phép bằng lệnh shell. Luật hiện chỉ chặn công cụ sửa file.
-- Công cụ quét không đọc được ảnh. Ảnh chụp màn hình tôi vẫn soát bằng mắt.
+- Chưa có đêm nào nó làm trọn một loạt việc tôi giao mà không ai trông.
+- Việc cần tai hay mắt người vẫn dồn về tôi. Hai thẻ ở mục 4 đang chờ đúng chỗ này.
+- Hạn mức là nút thắt lớn nhất: ba thẻ ở mục 4 cần 85 phút máy làm nhưng trải từ sáng tới chiều.
 
-## 6. Cách chạy một việc
+## 6. Mã nguồn
 
-1. Viết thẻ việc trên bảng việc, có các dòng "Xong khi". Tôi đọc và duyệt một lần.
-2. Mở Claude Code ở gốc repo, gõ: `chạy thẻ <mã thẻ>`. Cách phiên chính chạy một vòng nằm ở [`CLAUDE.md`](CLAUDE.md).
-3. builder làm, reviewer soát, tối đa 3 lượt. Đạt thì dừng, chờ tôi thử.
-
-Trước mỗi lần đẩy repo: `node tools/quet-rieng-tu/quet.mjs .`
+Factory chạy trên máy Windows của tôi, viết bằng Node, gọi Claude Code và Linear. Repo này chỉ có quy trình, mô tả agent và bằng chứng chạy. Mã nguồn chưa công khai vì còn gắn với đường dẫn và các dự án riêng của tôi.
