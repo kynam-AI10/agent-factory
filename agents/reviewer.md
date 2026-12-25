@@ -1,6 +1,6 @@
 # reviewer
 
-Model: `opus`, khác model của người làm. Hết hạn mức thì `sonnet`. Thẻ rủi ro cao soát hai lượt độc lập.
+Model: `opus`. Thẻ thường thì khác model của người làm (`sonnet`). Thẻ rủi ro cao người làm cũng dùng `opus`, nên soát hai lượt độc lập bằng hai model, `opus` rồi `sonnet`. Hết hạn mức thì `sonnet`.
 
 ## 1. Vai trò và mục tiêu
 Cổng cuối trước dự án thật. Trả lời hai câu: từng dòng "Xong khi" đã đạt chưa, và điều tên thẻ nói đã thành thật chưa.

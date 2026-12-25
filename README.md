@@ -13,9 +13,9 @@ Tôi làm một mình và giao phần lớn việc dựng sản phẩm cho AI ag
 
 ## 1. Việc tôi đang làm hằng ngày
 
-Agent đọc lại lời tôi gõ trong các phiên làm việc còn hoạt động trong ba tháng gần đây. Có phiên kéo dài từ trước đó, nên tổng cộng là 85 phiên, khoảng 3.400 tin, trải trên 109 ngày có làm việc. Nó xếp nhóm theo từ khoá trong tin. Cột "Số ngày" là số ngày có ít nhất một tin thuộc nhóm đó. Đây là số máy đếm, dùng để so nhóm nào nhiều hơn, không phải số chính xác. Tôi đã bỏ các nhóm việc riêng tư.
+Agent đọc lại lời tôi gõ trong các phiên làm việc còn hoạt động trong ba tháng gần đây. Có phiên kéo dài từ trước đó, nên tổng cộng là 85 phiên, khoảng 3.400 tin, trải trên 109 ngày có làm việc. Nó xếp nhóm theo từ khoá trong tin. Cột "Số ngày" là số ngày có ít nhất một tin thuộc nhóm đó. Đây là số máy đếm, dùng để so nhóm nào nhiều hơn, không phải số chính xác. Tôi đã bỏ các nhóm việc riêng tư. Danh sách gom lúc chưa có factory, nên cột "Hiện làm thế nào" là cách làm lúc đó.
 
-**Vòng dựng, soát, sửa** (vai trò: người làm và người soát)
+**Vòng dựng, soát, sửa** (vai trò: người làm và người soát). Đây là quy trình tôi chọn để dựng factory.
 
 | Nhóm việc | Số ngày | Hiện làm thế nào | Đánh dấu |
 |---|---|---|---|
@@ -51,13 +51,13 @@ Agent đọc lại lời tôi gõ trong các phiên làm việc còn hoạt đ�
 
 Điều tôi thấy khi nhìn bảng:
 
-- Tôi hỏi "việc này tới đâu rồi" ở 77 trên 109 ngày. Tôi không có một chỗ nào để nhìn toàn cảnh.
+- Tôi hỏi "việc này tới đâu rồi" ở 77 trên 109 ngày. Lúc đó tôi không có một chỗ nào để nhìn toàn cảnh.
 - Kiểm thử và báo lỗi đi cùng nhau gần như mỗi ngày có build. Một lỗi thường phải sửa đi sửa lại vài vòng.
 - Chuyển lời giữa các phiên và nhờ viết câu lệnh không tạo ra sản phẩm. Đó là công tôi bỏ ra để các phiên khớp nhau.
 
 ## 2. Quy trình tôi chọn: dựng, soát, sửa
 
-Tôi chọn vòng này vì nó lấy của tôi nhiều sức nhất, và nằm trong mọi việc dựng sản phẩm khác. Tôi đã chạy nó bằng tay ngày 22/12, rồi bằng [bản đầu hai agent](ban-dau/) ngày 23/12. Bản đầu chạy được nhưng tôi vẫn phải tự viết thẻ đủ mục, tự gõ lệnh cho từng thẻ, và đóng phiên Claude là dừng. Bản này bỏ ba chỗ đó.
+Tôi chọn vòng này vì nó lấy của tôi nhiều sức nhất, và nằm trong mọi việc dựng sản phẩm khác. Ngày 22/12 tôi cho chạy vòng này bằng tay một lần, nhờ Skydive (trợ lý điều khiển máy của ChatGPT) đóng vai tôi chuyển lời giữa bên làm và bên soát: ra một công cụ nhỏ chạy được sau 27 phút và 3 lượt soát. Ngày 23/12 tôi dựng [bản đầu hai agent](ban-dau/). Bản đầu chạy được nhưng tôi vẫn phải tự viết thẻ đủ mục, tự gõ lệnh cho từng thẻ, và đóng phiên Claude là dừng. Bản này bỏ ba chỗ đó.
 
 ![Quy trình](workflow.png)
 
